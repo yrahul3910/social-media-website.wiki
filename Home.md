@@ -69,6 +69,49 @@ Authenticates a user to log in and obtain a JSON Web Token.
 ```
 ---
 ```
+POST /api/profileImage
+```
+
+Updates a user's profile picture.
+
+### Parameters
+
+* `token` - A string, the JSON Web Token.
+* `profileImage` - A string, the base64 image
+
+### Response
+
+```
+{
+    success: true
+}
+```
+---
+```
+POST /api/user/posts
+```
+
+Fetches all of a user's posts.
+
+### Parameters
+
+* `token` - A string, the user's JSON Web Token.
+
+### Response
+
+```
+{
+    success: true,
+    posts: [
+        {
+            username: String,
+            content: String/JSX,
+        }
+    ]
+}
+```
+---
+```
 POST /api/register
 ```
 
@@ -139,6 +182,24 @@ Searches for a user given a query for the username. The query may be a part of a
 ```
 ---
 ```
+POST /api/user/delete
+```
+
+Deletes a user.
+
+### Parameters
+
+* `token` - A string, the JSON Web Token of the user.
+
+### Response
+
+```
+{
+    success: true
+}
+```
+---
+```
 POST /api/user/privacy
 ```
 
@@ -148,6 +209,46 @@ Changes a user's privacy settings.
 
 * `token` - A string, the user's JSON Web Token.
 * `to` - A string, the privacy mode to change to. Must be one of `public` (anyone can search and view posts), `protected` (only friends can search and view posts), and `private` (cannot be searched, only friends can view posts).
+
+### Response
+
+```
+{
+    success: true
+}
+```
+---
+```
+POST /api/user/info
+```
+
+Fetches a user's info.
+
+### Parameters
+
+* `token` - A string, the JSON Web Token of the current user.
+
+### Response
+
+```
+{
+    success: true,
+    name: String,
+    username: String,
+    dp: String,
+    privacy: String
+}
+```
+---
+```
+POST /api/user/data
+```
+
+Submits a request for a copy of the user's data. At the moment, simply logs this to the console, assuming it is regularly monitored for these requests.
+
+### Parameters
+
+* `token` - A string, the JSON Web Token
 
 ### Response
 
